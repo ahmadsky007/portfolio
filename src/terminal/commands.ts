@@ -46,6 +46,7 @@ export const COMMANDS: CommandDefinition[] = [
       ctx.print(`
 <div class="command-grid">
   <div><span class="cmd-link" data-cmd="whoami">whoami</span>          <span class="text-dim">Engineer identity, background, & philosophy</span></div>
+  <div><span class="cmd-link" data-cmd="experience">experience</span>      <span class="text-dim">Work experience, Bravellon internship & teaching</span></div>
   <div><span class="cmd-link" data-cmd="projects">projects</span>        <span class="text-dim">List selected engineering projects (alias: work)</span></div>
   <div><span class="cmd-link" data-cmd="open polycop">open &lt;slug&gt;</span>     <span class="text-dim">Deep-dive project dossier & systems breakdown</span></div>
   <div><span class="cmd-link" data-cmd="arch">arch</span>            <span class="text-dim">Interactive systems architecture tree</span></div>
@@ -91,7 +92,15 @@ export const COMMANDS: CommandDefinition[] = [
     <div class="text-dim font-bold">ACADEMIC BACKGROUND:</div>
     <div class="text-secondary">${ABOUT_DATA.education.degree}</div>
     <div class="text-dim">${ABOUT_DATA.education.institution} (${ABOUT_DATA.education.location})</div>
+    <div class="text-dim">GPA: ${ABOUT_DATA.education.gpa} · ${ABOUT_DATA.education.expectedGraduation}</div>
+    <div class="text-dim">Diploma Project: ${ABOUT_DATA.education.diplomaProject}</div>
     <div class="text-dim">Specialization: ${ABOUT_DATA.education.focus}</div>
+  </div>
+
+  <div class="mt-3">
+    <div class="text-dim font-bold">CERTIFICATIONS & COMMUNITY:</div>
+    ${ABOUT_DATA.certifications.map((item) => `<div class="bullet-item">• ${item}</div>`).join('')}
+    ${ABOUT_DATA.community.map((item) => `<div class="bullet-item">• ${item}</div>`).join('')}
   </div>
 
   <div class="mt-3">
@@ -102,6 +111,41 @@ export const COMMANDS: CommandDefinition[] = [
   <div class="mt-3">
     <div class="text-dim font-bold">ENGINEERING PRINCIPLES:</div>
     ${ABOUT_DATA.philosophy.map((item) => `<div class="bullet-item text-accent">[+] ${item}</div>`).join('')}
+  </div>
+
+  <div class="mt-3 text-dim text-xs">
+    <span class="cmd-link" data-cmd="experience">[ experience ]</span>
+    <span class="cmd-link" data-cmd="projects">[ projects ]</span>
+    <span class="cmd-link" data-cmd="resume">[ resume ]</span>
+  </div>
+</div>
+`);
+    },
+  },
+
+  {
+    name: 'experience',
+    aliases: ['exp', 'experience.txt'],
+    description: 'Work experience, internship at Bravellon, and teaching history',
+    execute: (_, ctx) => {
+      const itemsHtml = ABOUT_DATA.experience
+        .map(
+          (exp) => `
+<div class="mt-3">
+  <div class="text-highlight font-bold">${exp.role} <span class="text-accent">— ${exp.company}</span></div>
+  <div class="text-dim text-xs">${exp.location} · ${exp.period}</div>
+  ${exp.highlights.map((h) => `<div class="bullet-item text-secondary">• ${h}</div>`).join('')}
+</div>`
+        )
+        .join('');
+
+      ctx.print(`
+<div class="section-box">
+  <div class="section-title">WORK EXPERIENCE & TEACHING</div>
+  ${itemsHtml}
+  <div class="mt-3 text-dim text-xs">
+    <span class="cmd-link" data-cmd="resume">[ full resume ]</span>
+    <span class="cmd-link" data-cmd="projects">[ projects ]</span>
   </div>
 </div>
 `);
@@ -158,10 +202,11 @@ export const COMMANDS: CommandDefinition[] = [
 
       ctx.print(`
 <div class="file-list">
-  <div class="text-dim">total 9 entries (virtual root /home/ahmadjon)</div>
-  <div class="file-row"><span class="file-perm">drwxr-xr-x</span> <span class="cmd-link file-name font-bold" data-cmd="ls projects">projects/</span> <span class="text-dim">[6 production & active systems]</span></div>
-  <div class="file-row"><span class="file-perm">drwxr-xr-x</span> <span class="cmd-link file-name font-bold" data-cmd="lab">lab/</span>      <span class="text-dim">[4 research models & empirical tests]</span></div>
+  <div class="text-dim">total 8 entries (virtual root /home/ahmadjon)</div>
+  <div class="file-row"><span class="file-perm">drwxr-xr-x</span> <span class="cmd-link file-name font-bold" data-cmd="ls projects">projects/</span> <span class="text-dim">[${Object.keys(PROJECTS).length} production & active systems]</span></div>
+  <div class="file-row"><span class="file-perm">drwxr-xr-x</span> <span class="cmd-link file-name font-bold" data-cmd="lab">lab/</span>      <span class="text-dim">[${LAB_EXPERIMENTS.length} research models & empirical tests]</span></div>
   <div class="file-row"><span class="file-perm">drwxr-xr-x</span> <span class="cmd-link file-name font-bold" data-cmd="arch">arch/</span>     <span class="text-dim">[System topology blueprints]</span></div>
+  <div class="file-row"><span class="file-perm">-rw-r--r--</span> <span class="cmd-link file-name" data-cmd="cat experience.txt">experience.txt</span> <span class="text-dim">[Bravellon internship, freelance & teaching]</span></div>
   <div class="file-row"><span class="file-perm">-rw-r--r--</span> <span class="cmd-link file-name" data-cmd="cat currently.txt">currently.txt</span> <span class="text-dim">[What I'm building & learning now]</span></div>
   <div class="file-row"><span class="file-perm">-rw-r--r--</span> <span class="cmd-link file-name" data-cmd="cat about.txt">about.txt</span>     <span class="text-dim">[Background & education]</span></div>
   <div class="file-row"><span class="file-perm">-rw-r--r--</span> <span class="cmd-link file-name" data-cmd="cat contact.txt">contact.txt</span>   <span class="text-dim">[Email, GitHub, LinkedIn, Telegram]</span></div>
@@ -194,7 +239,7 @@ export const COMMANDS: CommandDefinition[] = [
         ctx.runCommand('arch');
         return;
       }
-      if (['about.txt', 'currently.txt', 'contact.txt', 'resume.pdf', 'whoami.txt', 'now.txt'].includes(dir)) {
+      if (['about.txt', 'currently.txt', 'contact.txt', 'experience.txt', 'exp', 'resume.pdf', 'whoami.txt', 'now.txt'].includes(dir)) {
         ctx.print(`cd: not a directory: ${args[0]}. Try <span class="cmd-link" data-cmd="cat ${dir}">cat ${dir}</span>`, { isError: true });
         return;
       }
@@ -231,6 +276,11 @@ export const COMMANDS: CommandDefinition[] = [
   ${NOW_DATA.lookingFor.map((item) => `<div class="bullet-item text-accent">[TARGET] ${item}</div>`).join('')}
 </div>
 `);
+        return;
+      }
+
+      if (file === 'experience.txt' || file === 'experience' || file === 'exp') {
+        ctx.runCommand('experience');
         return;
       }
 
@@ -537,6 +587,10 @@ export const COMMANDS: CommandDefinition[] = [
       <a href="https://www.linkedin.com/in/ahmadsky003/" target="_blank" rel="noopener" class="external-link">linkedin.com/in/ahmadsky003</a>
     </div>
     <div class="contact-item">
+      <span class="text-dim">Email:</span>
+      <a href="mailto:ahmadsky003@gmail.com" class="external-link">ahmadsky003@gmail.com</a>
+    </div>
+    <div class="contact-item">
       <span class="text-dim">Academic Email:</span>
       <span class="text-accent">s25960@pjwstk.edu.pl</span>
     </div>
@@ -566,50 +620,73 @@ export const COMMANDS: CommandDefinition[] = [
     aliases: ['cv', 'resume.pdf', 'resume.txt'],
     description: 'Display formatted CV and link to official PDF',
     execute: (_, ctx) => {
+      const experienceHtml = ABOUT_DATA.experience
+        .map(
+          (exp) => `
+    <div class="mt-2">
+      <div class="text-highlight font-bold">${exp.role}, <span class="text-accent">${exp.company}</span> <span class="text-dim text-xs">(${exp.location} · ${exp.period})</span></div>
+      ${exp.highlights.map((h) => `<div class="bullet-item text-secondary">• ${h}</div>`).join('')}
+    </div>`
+        )
+        .join('');
+
       ctx.print(`
 <div class="section-box">
   <div class="section-title">CURRICULUM VITAE: AHMADJON ORTUQOV</div>
   <div class="profile-layout">
     <div class="profile-summary">
       <div class="text-highlight font-bold">AHMADJON ORTUQOV</div>
-      <div class="text-accent">Software Engineer • Systems & Quant Builder</div>
-      <div class="text-dim">Warsaw, Poland · CS @ PJATK · <a href="https://ortuqov.com" target="_blank" rel="noopener" class="external-link">ortuqov.com</a></div>
+      <div class="text-accent">${ABOUT_DATA.role}</div>
+      <div class="text-dim">Warsaw, Poland · <a href="mailto:ahmadsky003@gmail.com" class="external-link">ahmadsky003@gmail.com</a> · <a href="https://ortuqov.com" target="_blank" rel="noopener" class="external-link">ortuqov.com</a></div>
     </div>
   </div>
 
   <div class="mt-3">
-    <div class="text-dim font-bold">ACADEMIC BACKGROUND:</div>
-    <div class="text-highlight font-bold">Polish-Japanese Academy of Information Technology (PJATK), Warsaw</div>
-    <div class="text-secondary">B.Sc. in Computer Science (Expected Graduation: 2026)</div>
-    <div class="text-dim">Coursework: Data Structures & Algorithms, Distributed Systems, Operating Systems, C++</div>
+    <div class="text-dim font-bold">EDUCATION:</div>
+    <div class="text-highlight font-bold">Polish-Japanese Academy of Information Technology (PJAIT), Warsaw</div>
+    <div class="text-secondary">${ABOUT_DATA.education.degree} | GPA: ${ABOUT_DATA.education.gpa} | ${ABOUT_DATA.education.expectedGraduation}</div>
+    <div class="text-dim">Diploma Project: ${ABOUT_DATA.education.diplomaProject}.</div>
+    <div class="text-dim">Relevant Coursework: ${ABOUT_DATA.education.coursework}.</div>
   </div>
 
   <div class="mt-3">
-    <div class="text-dim font-bold">TECHNICAL COMPETENCIES:</div>
-    <div class="bullet-item"><span class="text-dim">Languages:</span> Python (3.10+), Java, C++, C, Swift, JavaScript, SQL</div>
-    <div class="bullet-item"><span class="text-dim">Systems & Cloud:</span> Linux, Docker, GCP, Cloud Run, WebSockets, Git/GitHub, CI/CD, Redis</div>
-    <div class="bullet-item"><span class="text-dim">Core Concepts:</span> Distributed Systems, Concurrency, REST APIs, OOP, Network Analysis</div>
+    <div class="text-dim font-bold">EXPERIENCE:</div>
+    ${experienceHtml}
   </div>
 
   <div class="mt-3">
-    <div class="text-dim font-bold">SELECTED ENGINEERING PROJECTS:</div>
+    <div class="text-dim font-bold">PROJECTS:</div>
     <div class="mt-2">
-      <div class="text-highlight font-bold"><span class="text-accent">POLYCOP</span> – Trading Engine <span class="text-dim text-xs">(Python, FastAPI)</span></div>
-      <div class="bullet-item text-secondary">• Sub-50ms execution engine with EIP-712 signing and automated risk controls.</div>
-    </div>
-    <div class="mt-2">
-      <div class="text-highlight font-bold"><span class="text-accent">PDFMASTER</span> – Document Service <span class="text-dim text-xs">(Python, aiogram 3)</span></div>
-      <div class="bullet-item text-secondary">• Sub-second stateless PDF processing bot deployed on Cloud Run.</div>
+      <div class="text-highlight font-bold"><span class="text-accent">Steganography Detection Browser Extension</span> <span class="text-dim text-xs">(JavaScript, Chrome MV3, Canvas API, Node.js · Diploma Project, v1.2.0)</span></div>
+      <div class="bullet-item text-secondary">• Built a three-layer image-analysis pipeline (LSB entropy, chi-square, histogram anomaly) with local tile scanning, screenshot dampening, and FNV-1a CDN deduplication (100% TP / 0% FP, 5/5 benchmark pass rate).</div>
     </div>
     <div class="mt-2">
-      <div class="text-highlight font-bold"><span class="text-accent">VIDEONAUDIO</span> – Stream Transcoder <span class="text-dim text-xs">(Python, FFmpeg)</span></div>
-      <div class="bullet-item text-secondary">• High-concurrency media extraction and stream transcoding up to 2 GB.</div>
+      <div class="text-highlight font-bold"><span class="text-accent">Financial Market Predictive Modeling Experiment</span> <span class="text-dim text-xs">(Python, Historical Market Data · Independent Study)</span></div>
+      <div class="bullet-item text-secondary">• Evaluated predictive models on ~20 years of historical financial market data (~52% baseline accuracy), analyzing signal-to-noise limits, overfitting risks, and out-of-sample validation.</div>
+    </div>
+    <div class="mt-2">
+      <div class="text-highlight font-bold"><span class="text-accent">POLYCOP</span> (Automated Trading &amp; Wallet Analytics) <span class="text-dim text-xs">(Python, FastAPI, SQLite, Polygon, GCP Cloud Run)</span></div>
+      <div class="bullet-item text-secondary">• Adaptive multi-threaded polling and 20-thread execution monitoring ~120 wallets with sub-50 ms execution, EIP-712 signing, GCP Secret Manager isolation, and risk controls (-$610 to +$3,300 across ~1,000 trades).</div>
+    </div>
+    <div class="mt-2">
+      <div class="text-highlight font-bold"><span class="text-accent">PDFMaster &amp; VideoNAudio</span> (Cloud Media Services) <span class="text-dim text-xs">(Python, FastAPI, aiogram 3, PyMuPDF, FFmpeg, Cloud Run)</span></div>
+      <div class="bullet-item text-secondary">• Deployed stateless PDF processing (sub-second merge, split, compression) and concurrent media transcoding (files up to 2 GB) on containerized Google Cloud Run.</div>
     </div>
   </div>
 
   <div class="mt-3">
-    <div class="text-dim font-bold">LANGUAGES:</div>
-    <div class="bullet-item text-dim">English (C1) · Russian (B2) · Polish (Pre-Intermediate)</div>
+    <div class="text-dim font-bold">TECHNICAL SKILLS:</div>
+    <div class="bullet-item"><span class="text-dim">Languages:</span> Python, Java, C++, C#, SQL, JavaScript, HTML, CSS</div>
+    <div class="bullet-item"><span class="text-dim">Data, ML &amp; Quantitative:</span> Statistical Modeling, Predictive Modeling, Anomaly Detection, Bioinformatics Data Pipelines, Quantitative Risk Controls</div>
+    <div class="bullet-item"><span class="text-dim">Backend &amp; Cloud:</span> FastAPI, REST APIs, Multi-threading, SQLite, MySQL, SQL Server, Docker, GCP (Cloud Run, Secret Manager), AWS, Azure, Linux, Git</div>
+    <div class="bullet-item"><span class="text-dim">Security &amp; Networking:</span> Wireshark, Burp Suite, Cisco Packet Tracer, TCP/IP, DNS Analysis, Cryptography, Web Vulnerability Testing, Secrets Management</div>
+  </div>
+
+  <div class="mt-3">
+    <div class="text-dim font-bold">CERTIFICATIONS, COMMUNITY &amp; LANGUAGES:</div>
+    <div class="bullet-item"><span class="text-dim">Certification:</span> ${ABOUT_DATA.certifications[0]}</div>
+    <div class="bullet-item"><span class="text-dim">Community Involvement:</span> ${ABOUT_DATA.community[0]}</div>
+    <div class="bullet-item text-dim">Languages: ${ABOUT_DATA.languages.join(' · ')}</div>
   </div>
 
   <div class="mt-4 text-dim text-xs">

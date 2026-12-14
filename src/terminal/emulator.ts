@@ -263,7 +263,7 @@ export class TerminalEmulator {
     }
 
     if (subCmd === 'cat') {
-      const files = ['currently.txt', 'about.txt', 'contact.txt', 'resume.pdf', 'projects/polycop', 'projects/pdfmaster', 'projects/videonaudio'];
+      const files = ['currently.txt', 'experience.txt', 'about.txt', 'contact.txt', 'resume.pdf', 'projects/polycop', 'projects/pdfmaster', 'projects/videonaudio'];
       const matches = files.filter((f) => f.startsWith(token));
       if (matches.length === 1) {
         parts[parts.length - 1] = matches[0];
@@ -401,8 +401,8 @@ export class TerminalEmulator {
 <div class="boot-prompt-block">
   <div class="prompt-echo"><span class="prompt-label">ahmad@dev ~ %</span> <span class="input-echo font-bold">whoami</span></div>
   <div class="boot-output">
-    <span class="text-highlight font-bold">Software Engineer — Quant Builder</span><br/>
-    <span class="text-dim">CS @ PJATK | Warsaw, Poland</span><br/>
+    <span class="text-highlight font-bold">Software Engineering Intern @ Bravellon — Systems & Quant Builder</span><br/>
+    <span class="text-dim">CS (Cybersecurity) @ PJAIT | GPA 4.0/5.0 | Warsaw, Poland</span><br/>
     <span class="text-secondary">I build systems, quantitative models, and occasionally things that probably didn't need to exist.</span>
   </div>
 </div>
@@ -430,6 +430,7 @@ export class TerminalEmulator {
 <div class="boot-prompt-block">
   <div class="prompt-echo"><span class="prompt-label">ahmad@dev ~ %</span> <span class="input-echo font-bold">cat currently.txt</span></div>
   <div class="boot-output">
+    <div class="bullet-item text-accent">→ SWE Intern @ Bravellon (Python, SQL, JS, HTML, CSS automation & accounting analytics)</div>
     <div class="bullet-item text-accent">→ Quantitative systems & market microstructure</div>
     <div class="bullet-item text-accent">→ Distributed applications & low-latency services</div>
     <div class="bullet-item text-accent">→ Systems programming (C, C++, Swift, Python)</div>
@@ -440,6 +441,7 @@ export class TerminalEmulator {
       this.print(`
 <div class="boot-hint text-dim">
   [COMMANDS] Enter commands below or click:
+  <span class="cmd-link" data-cmd="experience">[ experience ]</span>
   <span class="cmd-link" data-cmd="projects">[ projects ]</span>
   <span class="cmd-link" data-cmd="open polycop">[ open polycop ]</span>
   <span class="cmd-link" data-cmd="lab">[ lab ]</span>

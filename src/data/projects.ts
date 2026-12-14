@@ -43,11 +43,11 @@ export const PROJECTS: Record<string, ProjectDossier> = {
     period: '2025 – 2026',
     category: 'Quantitative Finance',
     status: 'Production • Deployed',
-    stack: ['Python 3.12', 'FastAPI', 'py-clob-client', 'Polygon • Web3', 'PostgreSQL', 'Docker', 'Telegram API'],
+    stack: ['Python 3.12', 'FastAPI', 'SQLite', 'Polygon', 'Docker', 'GCP Cloud Run', 'GCP Secret Manager', 'py-clob-client', 'Telegram API'],
     problem:
       'Polymarket prediction markets exhibit high liquidity and significant alpha from specialized whale accounts, but finding reliable signal amidst noise is difficult. Manual execution suffers from latency, slippage, and emotional hesitation.',
     solution:
-      'An automated end-to-end intelligence and execution engine that continuously scans candidate wallets against strict win-rate, trade-volume, and PnL gates, filters signals by real-time edge (win_rate - entry_price), dynamically sizes orders with Kelly-inspired copy factors, and executes live orders via the Polymarket Central Limit Order Book (CLOB).',
+      'An automated end-to-end trading and wallet analytics engine using adaptive multi-threaded polling and a 20-thread execution service monitoring ~120 wallets. Evaluates wallets via quantitative scoring (win rate, expected value, volume, recency), correlation analysis, and stop-loss risk controls, with EIP-712 cryptographic signing and GCP Secret Manager credential isolation.',
     asciiArchitecture: `
    ┌────────────────────────────────────────────────────────────────────────┐
    │                    POLYMARKET DATA INGESTION ENGINE                    │
@@ -116,9 +116,9 @@ export const PROJECTS: Record<string, ProjectDossier> = {
       },
     ],
     metrics: [
-      { label: 'Signal Latency', value: '< 240ms' },
-      { label: 'Paper Win Rate', value: '72.4%' },
-      { label: 'Quality Filters', value: '6-Stage' },
+      { label: 'Signal Execution', value: '< 50ms' },
+      { label: 'Wallets Monitored', value: '~120' },
+      { label: 'Strategy Delta', value: '-$610 -> +$3,300 (~1,000 trades)' },
     ],
     links: {
       github: 'https://github.com/ahmadsky007/Polycop',
@@ -304,14 +304,14 @@ export const PROJECTS: Record<string, ProjectDossier> = {
     slug: 'stego_detector',
     name: 'STEGO_DETECTOR',
     tagline: 'Browser Steganography Detection & Visual Payload Inspection Engine',
-    period: '2024 – 2025',
+    period: '2025 – 2026',
     category: 'Security & Research',
     status: 'Thesis • Research',
-    stack: ['TypeScript', 'OffscreenCanvas', 'Web Workers', 'Chi-Square (χ²)', 'Bitplane Slicing', 'Tailwind CSS', 'Statistical Analysis'],
+    stack: ['JavaScript', 'Chrome MV3', 'Canvas API', 'Node.js', 'LSB Entropy', 'Chi-Square (χ²)', 'Histogram Analysis'],
     problem:
       'Malicious actors and data exfiltration vectors frequently hide encrypted payloads inside web images using LSB (Least Significant Bit) steganography, completely undetectable to the human eye and standard antivirus filters.',
     solution:
-      'A browser extension and research suite built for bachelor thesis research at PJATK. Performs real-time Chi-Square (χ²) statistical distribution attacks, Sample Pair Analysis (SPA), and bit-plane slicing directly inside Web Workers to flag and isolate concealed payloads without exfiltrating user imagery.',
+      'A Chrome MV3 diploma project browser extension (v1.2.0) built for bachelor thesis research at PJAIT. Implements a three-layer statistical image-analysis pipeline combining LSB entropy analysis, chi-square testing, and histogram anomaly detection with local tile scanning, weighted confidence scoring, screenshot-dampening heuristics, and FNV-1a CDN asset deduplication.',
     asciiArchitecture: `
    ┌────────────────────────────────────────────────────────┐
    │             DOM IMAGE INTERCEPTION LAYER               │
@@ -366,9 +366,9 @@ export const PROJECTS: Record<string, ProjectDossier> = {
       },
     ],
     metrics: [
+      { label: 'Benchmark Rate', value: '100% TP / 0% FP (5/5)' },
+      { label: 'Version', value: 'v1.2.0' },
       { label: 'Detection Speed', value: '~48ms / 1080p' },
-      { label: 'LSB Sensitivity', value: '> 94% on PoVs' },
-      { label: 'Bundle Size', value: '< 180 KB' },
     ],
     links: {
       github: 'https://github.com/ahmadsky007/stego-detector',

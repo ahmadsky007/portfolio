@@ -50,4 +50,14 @@ export const LAB_EXPERIMENTS: LabExperiment[] = [
     finding: 'Benchmarked 24,000,000 messages/sec on Apple Silicon unified memory using atomic compare-and-swap (CAS) primitives and 64-byte padding to prevent false sharing.',
     tech: ['C', 'Pthreads', 'Atomic Intrinsics', 'Clang'],
   },
+  {
+    id: 'financial-market-predictive-modeling',
+    name: 'FINANCIAL MARKET PREDICTIVE MODELING EXPERIMENT',
+    category: 'Quantitative Research & Statistical Modeling',
+    status: 'Completed',
+    description: 'Independent quantitative study evaluating predictive models across ~20 years of historical financial market data.',
+    hypothesis: 'Long-horizon historical price series contain exploitable statistical signals that survive strict out-of-sample testing.',
+    finding: 'Achieved ~52% baseline accuracy across ~20 years of market history while quantifying signal-to-noise limits, overfitting risks, and strict out-of-sample validation requirements.',
+    tech: ['Python', 'Historical Market Data', 'Statistical Modeling', 'Out-of-Sample Validation'],
+  },
 ];

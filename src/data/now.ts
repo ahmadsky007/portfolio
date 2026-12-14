@@ -1,6 +1,7 @@
 export const NOW_DATA = {
-  lastUpdated: 'September 2026',
+  lastUpdated: 'December 2026',
   building: [
+    'BRAVELLON: Building internal accounting analytics web tooling (Python, SQL, JavaScript, HTML, CSS) alongside payroll and document-signing workflow automation.',
     'POLYCOP: Expanding prediction-market signal engine to handle multi-wallet portfolio allocations and automated position hedging.',
     'QUANT SYSTEMS: Refining out-of-sample fee-stress testing algorithms for tick-level order books.',
     'VIDEONAUDIO: Scaling concurrent FFmpeg remuxing pipelines and local Bot API upload bridges for multi-gigabyte streams.',
